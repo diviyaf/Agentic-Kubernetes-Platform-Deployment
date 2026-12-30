@@ -1,0 +1,38 @@
+# A workload for the payments tenant. The platform's rules shaped every line marked "rule".
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: transfers, namespace: tenant-payments}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: transfers, namespace: tenant-payments}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: transfers}}
+  template:
+    metadata: {labels: {app: transfers}}
+    spec:
+      serviceAccountName: transfers                      # rule: not the default account
+      nodeSelector: {akp.dev/pool: payments}             # rule: this tenant's own machines
+      tolerations: [{key: akp.dev/dedicated, value: payments, effect: NoSchedule}]
+      topologySpreadConstraints:                         # one copy in each zone
+        - {maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: DoNotSchedule, labelSelector: {matchLabels: {app: transfers}}}
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}   # rule
+      containers:
+        - name: transfers
+          image: northbankprod4ee02d.azurecr.io/apps@sha256:0000000000000000000000000000000000000000000000000000000000000000   # rule: own registry, pinned
+          ports: [{containerPort: 8080}]
+          resources: {requests: {cpu: "2", memory: 8Gi}, limits: {memory: 8Gi}}      # counts against the tenant's quota
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}                 # rule
+          volumeMounts: [{name: db, mountPath: /secrets/db, readOnly: true}]
+      volumes: [{name: db, secret: {secretName: transfers-db}}]                      # rule: secrets as files
+---
+apiVersion: v1
+kind: Service
+metadata: {name: transfers, namespace: tenant-payments}
+spec: {selector: {app: transfers}, ports: [{port: 80, targetPort: 8080}]}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: transfers, namespace: tenant-payments}
+spec: {minAvailable: 2, selector: {matchLabels: {app: transfers}}}

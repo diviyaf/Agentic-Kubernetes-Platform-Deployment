@@ -1,0 +1,61 @@
+# How this platform meets the CIS benchmarks. Titles are our own short wording; read the benchmark for the full text.
+# check:    code tests this on every plan. A failure stops a production run.
+# provider: the cloud does this and offers no setting for it.
+# you:      needs a person or your own process. It is never reported as passed.
+benchmarks:                 # version = the numbering used below; published = the newest one CIS lists (29 December 2026)
+  aws: {name: CIS Amazon EKS Benchmark, version: 1.8.0, published: 2.1.0, scan: eks-1.8.0}
+  azure: {name: CIS Azure Kubernetes Service Benchmark, version: 1.8.0, published: 2.1.0, scan: aks-1.8}
+  gcp: {name: CIS Google Kubernetes Engine Benchmark, version: 1.9.0, published: 2.1.0, scan: gke-1.9.0}
+  oci: {name: CIS OKE Benchmark, version: 1.5.0, published: 2.1.0}
+controls:
+  # ---- control plane and logs ----
+  - {title: Control plane audit logs are on, ids: {aws: [2.1.1], azure: [2.1.1], gcp: [5.7.1]}, check: audit_logs}
+  - {title: Audit logs are kept for a year, ids: {aws: [2.1.2]}, check: audit_retention}
+  - {title: Audit log access, ids: {oci: [2.2.1]}, provider: OCI Audit records every API call and cannot be turned off}
+  - {title: No client certificates for people, ids: {gcp: [5.8.1]}, check: no_client_certificates}
+  - {title: No client certificates for people, ids: {oci: [2.1.1]}, provider: OKE signs people in with OCI IAM tokens}
+  - {title: Worker node files and kubelet settings, ids: {aws: ["3.x"], azure: ["3.x"], gcp: ["3.x"]}, you: "Read the weekly kube-bench result: kubectl logs -n cis-scan -l app=kube-bench"}
+  - {title: Worker node files and kubelet settings, ids: {oci: ["3.x"]}, you: kube-bench has no OKE profile. Check the nodes by hand or with CIS-CAT}
+  # ---- who may do what ----
+  - {title: Cluster admins are one named group, ids: {aws: [4.1.1], azure: [4.1.1], gcp: [4.1.1, 5.8.2], oci: [4.1.1, 5.1.2, 5.5.1]}, check: named_admins}
+  - {title: Few people and workloads can read secrets or create pods, ids: {aws: [4.1.2, 4.1.4], azure: [4.1.2, 4.1.4], gcp: [4.1.2], oci: [4.1.2, 4.1.4]}, you: Review your Kubernetes roles every quarter}
+  - {title: No wildcards or privilege escalation in tenant roles, ids: {aws: [4.1.3, 4.1.8, 4.1.12], azure: [4.1.3, 4.1.7, 4.1.12], gcp: [4.1.3, 4.1.7], oci: [4.1.3]}, check: tenant_roles}
+  - {title: Tenants hold no cluster-wide rights, ids: {aws: [4.1.9, 4.1.10, 4.1.11], azure: [4.1.8, 4.1.9, 4.1.10, 4.1.11]}, check: tenant_cluster_rights}
+  - {title: No rights for anonymous or for every signed-in user, ids: {gcp: [4.1.6, 4.1.8, 4.1.9, 4.1.10]}, check: no_anonymous_rights}
+  - {title: Default service accounts are unused and mount no token, ids: {aws: [4.1.5, 4.1.6], azure: [4.1.5, 4.1.6], gcp: [4.1.4, 4.1.5], oci: [4.1.5, 4.1.6]}, check: default_service_account}
+  - {title: Cluster access uses the cloud's own identities, ids: {aws: [4.1.7, 5.5.1], azure: [5.5.1, 5.5.2], gcp: [5.8.3]}, check: cloud_sign_in}
+  - {title: Workloads have their own cloud identity, ids: {aws: [5.2.1], azure: [5.2.1], gcp: [5.2.2, 5.4.1], oci: [5.2.1]}, check: workload_identity}
+  - {title: Nodes do not use the default service account, ids: {gcp: [5.2.1]}, check: node_identity}
+  # ---- pods, namespaces and networks ----
+  - {title: Restricted pod security, ids: {aws: [4.2.1, 4.2.2, 4.2.3, 4.2.4, 4.2.5], azure: [4.2.1, 4.2.2, 4.2.3, 4.2.4, 4.2.5, 4.6.2], gcp: [4.2.1, 4.6.2, 4.6.3], oci: [4.2.1, 4.2.2, 4.2.3, 4.2.4, 4.2.5, 4.5.2]}, check: pod_security}
+  - {title: Something enforces network policies, ids: {aws: [4.3.1, 5.4.4], azure: [4.4.1, 5.4.4], gcp: [4.3.1], oci: [4.3.1, 5.4.4]}, check: network_policy_engine}
+  - {title: Every namespace we create has a network policy, ids: {aws: [4.3.2], azure: [4.4.2], gcp: [4.3.2], oci: [4.3.2]}, check: network_policies}
+  - {title: Secrets as files rather than environment variables, ids: {aws: [4.4.1], azure: [4.5.1], gcp: [4.4.1], oci: [4.4.1]}, check: secrets_as_files}
+  - {title: Secrets come from an external store, ids: {aws: [4.4.2], azure: [4.5.2], gcp: [4.4.2], oci: [4.4.2]}, check: external_secrets}
+  - {title: Each tenant has its own namespace and quota, ids: {aws: [4.5.1], azure: [4.6.1], gcp: [4.6.1], oci: [4.5.1]}, check: tenant_namespaces}
+  - {title: The default namespace stays empty, ids: {aws: [4.5.2], azure: [4.6.3], gcp: [4.6.4], oci: [4.5.3]}, check: default_namespace}
+  # ---- images ----
+  - {title: Images come only from this platform's registry and by digest, ids: {aws: [5.1.4], azure: [5.1.4], gcp: [4.5.1, 5.1.4], oci: [5.1.4]}, check: approved_images}
+  - {title: Images are scanned for vulnerabilities, ids: {aws: [5.1.1], gcp: [5.1.1]}, check: image_scanning}
+  - {title: Images are scanned for vulnerabilities, ids: {azure: [5.1.1]}, you: Turn on Defender for Containers. It applies to the whole subscription and is billed}
+  - {title: Penetration and vulnerability testing, ids: {oci: [5.1.1]}, you: Image scanning is on. Arrange penetration tests under Oracle's testing policy}
+  - {title: Few people can push images, ids: {aws: [5.1.2], azure: [5.1.2], gcp: [5.1.2]}, you: Give push rights to CI only}
+  - {title: Nodes can pull images and not push, ids: {aws: [5.1.3], azure: [5.1.3], gcp: [5.1.3]}, check: pull_only}
+  - {title: The cluster can pull images and not push, ids: {oci: [5.1.3]}, you: OKE pulls private images with a pull secret. Create it from a user who can only read repositories}
+  # ---- the cluster and its nodes ----
+  - {title: Kubernetes secrets are encrypted with your own key, ids: {aws: [5.3.1], azure: [5.3.1], gcp: [5.3.1], oci: [5.3.1]}, check: secrets_key}
+  - {title: The Kubernetes API is private, ids: {aws: [5.4.1, 5.4.2], azure: [5.4.1, 5.4.2], gcp: [5.6.3, 5.6.4], oci: [5.4.1, 5.4.2]}, check: private_api}
+  - {title: Nodes have no public address, ids: {aws: [5.4.3], azure: [5.4.3], gcp: [5.6.5], oci: [5.4.3]}, check: private_nodes}
+  - {title: Load balancers use TLS certificates, ids: {aws: [5.4.5], azure: [5.4.5], gcp: [5.6.7], oci: [5.4.5]}, you: Set this on your ingress gateway, which is not part of this platform}
+  - {title: "Container-Optimized OS, repaired and upgraded automatically", ids: {gcp: [5.5.1, 5.5.2, 5.5.3, 5.5.4]}, check: node_upkeep}
+  - {title: "Shielded nodes, integrity monitoring and secure boot", ids: {gcp: [5.5.5, 5.5.6, 5.5.7]}, check: shielded_nodes}
+  - {title: Flow logs and traffic inside a node are visible, ids: {gcp: [5.6.1]}, check: flow_logs}
+  - {title: VPC-native networking, ids: {gcp: [5.6.2]}, check: vpc_native}
+  - {title: Firewall for worker nodes, ids: {gcp: [5.6.6]}, provider: "The network has no default rules, so inbound traffic is refused unless GKE opens it for a load balancer"}
+  - {title: Linux auditd logs, ids: {gcp: [5.7.2]}, you: Deploy Google's auditd logging DaemonSet if your auditors ask for node logs}
+  - {title: Your own key for volumes, ids: {gcp: [5.9.1]}, you: Use the storage class named encrypted. Other classes use Google's keys}
+  - {title: Your own key for boot disks, ids: {gcp: [5.9.2]}, check: boot_disk_key}
+  - {title: No Kubernetes web dashboard, ids: {gcp: [5.10.1]}, provider: GKE no longer offers it}
+  - {title: No alpha cluster, ids: {gcp: [5.10.2]}, check: no_alpha}
+  - {title: Sandbox for untrusted code, ids: {gcp: [5.10.3]}, you: Needed only if tenants run code you do not trust. Add a GKE Sandbox pool then}
+  - {title: Security posture dashboard, ids: {gcp: [5.10.4]}, check: security_posture}

@@ -1,0 +1,11 @@
+metadata: {environment: dev}
+spec:
+  network: {zones: 2}
+  nodePools:
+    - {name: system, min: 2, max: 3}
+    - {name: web, size: medium, min: 1, max: 6}
+    - {name: reports, max: 3}
+  tenancy:
+    tiers:
+      brand: {cpu: 8, memoryGb: 32, pods: 60}
+  protection: {deletion: false}

@@ -1,0 +1,21 @@
+# Maps cloud-neutral names to products. Edit here to change instance families.
+kubernetes:
+  "1.35": v1.35.10
+  "1.36": v1.36.6
+  # OKE wants full patch versions and retires them: check its release notes
+machines:
+  general:
+    small: {type: VM.Standard.E5.Flex, vcpu: 2, memoryGb: 8}
+    medium: {type: VM.Standard.E5.Flex, vcpu: 4, memoryGb: 16}
+    large: {type: VM.Standard.E5.Flex, vcpu: 8, memoryGb: 32}
+    xlarge: {type: VM.Standard.E5.Flex, vcpu: 16, memoryGb: 64}
+  compute:
+    small: {type: VM.Standard.E5.Flex, vcpu: 2, memoryGb: 4}
+    medium: {type: VM.Standard.E5.Flex, vcpu: 4, memoryGb: 8}
+    large: {type: VM.Standard.E5.Flex, vcpu: 8, memoryGb: 16}
+    xlarge: {type: VM.Standard.E5.Flex, vcpu: 16, memoryGb: 32}
+  memory:
+    small: {type: VM.Standard.E5.Flex, vcpu: 2, memoryGb: 16}
+    medium: {type: VM.Standard.E5.Flex, vcpu: 4, memoryGb: 32}
+    large: {type: VM.Standard.E5.Flex, vcpu: 8, memoryGb: 64}
+    xlarge: {type: VM.Standard.E5.Flex, vcpu: 16, memoryGb: 128}

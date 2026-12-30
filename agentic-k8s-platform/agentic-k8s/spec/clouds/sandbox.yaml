@@ -1,0 +1,3 @@
+# A pretend cloud. It creates nothing and needs no account, so you can try the whole flow.
+spec:
+  cloud: {provider: sandbox, region: local, account: none}

@@ -1,0 +1,18 @@
+apiVersion: akp/v1
+kind: Platform
+metadata: {name: notely, owner: platform-team}
+spec:
+  kubernetes: {version: "1.36", endpoint: private}
+  network: {cidr: 10.0.0.0/16, podCidr: 100.64.0.0/14, serviceCidr: 172.20.0.0/16, zones: 3}
+  nodePools:
+    - {name: system, system: true, size: medium, min: 3, max: 4}
+    - {name: general, profile: general, size: medium, min: 1, max: 10}
+  registries: [apps]
+  buckets: [uploads]
+  tenancy:
+    tiers:
+      free: {isolation: shared, nodePool: general, cpu: 2, memoryGb: 4, pods: 20}
+      paid: {isolation: shared, nodePool: general, cpu: 8, memoryGb: 32, pods: 60}
+    tenants:
+      - {name: trial, tier: free}
+      - {name: first-customer, tier: paid}

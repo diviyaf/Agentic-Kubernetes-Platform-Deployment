@@ -1,0 +1,25 @@
+apiVersion: akp/v1
+kind: Platform
+metadata: {name: northbank, owner: platform-team}
+spec:
+  kubernetes: {version: "1.36", endpoint: private}
+  network: {cidr: 10.40.0.0/16, podCidr: 100.64.0.0/14, serviceCidr: 172.20.0.0/16, zones: 3}
+  nodePools:
+    - {name: system, system: true, size: medium, min: 3, max: 6}
+    - {name: general, profile: general, size: large, min: 3, max: 20}
+    - name: payments                       # machines for the payments team alone
+      profile: memory
+      size: xlarge
+      min: 3
+      max: 12
+      diskGb: 200
+      taints: [{key: akp.dev/dedicated, value: payments}]
+  registries: [apps]
+  buckets: [statements, audit-exports]
+  tenancy:
+    tiers:
+      standard: {isolation: shared, nodePool: general, cpu: 40, memoryGb: 160, pods: 200}
+      dedicated: {isolation: dedicated, nodePool: payments, cpu: 150, memoryGb: 1200, pods: 300}
+    tenants:
+      - {name: retail-banking, tier: standard}
+      - {name: payments, tier: dedicated}

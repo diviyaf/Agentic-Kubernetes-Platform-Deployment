@@ -1,0 +1,7 @@
+spec:
+  cloud:
+    provider: oci
+    region: ap-hyderabad-1
+    account: ocid1.compartment.oc1..exampleshopwave
+    admins: ocid1.group.oc1..exampleadmins
+    state: {bucket: shopwave-tfstate, namespace: exampletenancy}

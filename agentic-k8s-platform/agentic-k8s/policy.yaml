@@ -1,0 +1,39 @@
+# Guardrails, owned by people. Agents read this file and can never change it.
+limits:
+  maxVcpu: {dev: 100, prod: 1500}          # if every pool grew to its maximum
+  maxDestroy: 0                            # resources a plan may delete or replace without a policy change
+supportedVersions: ["1.35", "1.36"]
+protectedResources:                        # never deleted or replaced, even with approval
+  - aws_eks_cluster
+  - aws_vpc
+  - aws_s3_bucket
+  - aws_kms_key
+  - azurerm_kubernetes_cluster
+  - azurerm_virtual_network
+  - azurerm_storage_account
+  - azurerm_key_vault
+  - azapi_resource
+  - google_container_cluster
+  - google_compute_network
+  - google_storage_bucket
+  - google_kms_crypto_key
+  - oci_containerengine_cluster
+  - oci_core_vcn
+  - oci_objectstorage_bucket
+  - oci_kms_vault
+  - oci_kms_key
+cis:                                       # see cis/controls.yaml and: akp cis --help
+  enforce: [prod]                          # a failed control stops the run here; elsewhere it is a warning
+  exceptions: []                           # {control: aws 5.4.2, reason: ..., approvedBy: ..., until: 2027-06-30}
+approval:
+  separateApprover: [prod]                 # here, the person who asked cannot be the one who approves
+  maxAgeHours: 24                          # an older plan must be made again
+agents:
+  maxRounds: 3                             # design and review rounds before a person is asked
+  mayChange:                               # everything else in the spec is off limits to agents
+    - spec.nodePools
+    - spec.tenancy
+    - spec.registries
+    - spec.buckets
+    - spec.addons
+    - spec.network.zones

@@ -1,0 +1,29 @@
+# The source of truth. Nothing here names a cloud product, so the same file works on every cloud.
+apiVersion: akp/v1
+kind: Platform
+metadata:
+  name: acme-saas
+  owner: platform-team
+spec:
+  kubernetes:
+    version: "1.36"
+    endpoint: private            # private, or public with allowedCidrs
+  network:
+    cidr: 10.0.0.0/16
+    podCidr: 100.64.0.0/14       # used where pods have their own range (Azure, GCP)
+    serviceCidr: 172.20.0.0/16
+    zones: 3
+  nodePools:
+    - {name: system, system: true, profile: general, size: medium, min: 3, max: 6}
+    - {name: general, profile: general, size: large, min: 3, max: 60}
+    - {name: batch, profile: compute, size: large, min: 0, max: 40, spot: true}
+  registries: [apps]
+  buckets: [tenant-data, backups]
+  addons: {monitoring: true, policy: true, externalSecrets: true}
+  tenancy:
+    tiers:
+      standard: {isolation: shared, nodePool: general, cpu: 8, memoryGb: 32, pods: 60}
+      enterprise: {isolation: shared, nodePool: general, cpu: 64, memoryGb: 256, pods: 400}
+    tenants:
+      - {name: demo, tier: standard}
+  protection: {deletion: true}

@@ -1,0 +1,24 @@
+[project]
+name = "akp"
+version = "0.1.0"
+description = "Agentic Kubernetes platform: spec-driven, multi-cloud, with people in control"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.9,<3", "pyyaml>=6.0.2,<7"]
+
+[project.optional-dependencies]
+claude = ["anthropic>=2.25,<3"]
+dev = ["pytest>=9", "anthropic>=2.25,<3"]
+
+[project.scripts]
+akp = "akp.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["akp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]

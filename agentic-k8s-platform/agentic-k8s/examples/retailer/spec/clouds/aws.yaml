@@ -1,0 +1,7 @@
+spec:
+  cloud:
+    provider: aws
+    region: ap-south-1
+    account: "111122223333"
+    admins: arn:aws:iam::111122223333:role/platform-admins
+    state: {bucket: shopwave-tfstate}

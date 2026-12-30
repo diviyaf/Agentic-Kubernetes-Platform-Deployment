@@ -1,0 +1,7 @@
+spec:
+  cloud:
+    provider: gcp
+    region: asia-south1
+    account: notely-prod-example
+    admins: gke-security-groups@notely.example
+    state: {bucket: notely-tfstate}

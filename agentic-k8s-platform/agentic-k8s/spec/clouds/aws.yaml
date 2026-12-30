@@ -1,0 +1,7 @@
+spec:
+  cloud:
+    provider: aws
+    region: ap-south-1
+    account: "000000000000"      # AWS account id
+    admins: "arn:aws:iam::000000000000:role/CHANGE-ME"   # IAM role that administers the cluster
+    state: {bucket: CHANGE-ME-tfstate}

@@ -1,0 +1,20 @@
+# Maps cloud-neutral names to products. Edit here to change instance families.
+kubernetes:
+  "1.35": "1.35"
+  "1.36": "1.36"
+machines:
+  general:
+    small: {type: pretend-general-2, vcpu: 2, memoryGb: 8}
+    medium: {type: pretend-general-4, vcpu: 4, memoryGb: 16}
+    large: {type: pretend-general-8, vcpu: 8, memoryGb: 32}
+    xlarge: {type: pretend-general-16, vcpu: 16, memoryGb: 64}
+  compute:
+    small: {type: pretend-compute-2, vcpu: 2, memoryGb: 4}
+    medium: {type: pretend-compute-4, vcpu: 4, memoryGb: 8}
+    large: {type: pretend-compute-8, vcpu: 8, memoryGb: 16}
+    xlarge: {type: pretend-compute-16, vcpu: 16, memoryGb: 32}
+  memory:
+    small: {type: pretend-memory-2, vcpu: 2, memoryGb: 16}
+    medium: {type: pretend-memory-4, vcpu: 4, memoryGb: 32}
+    large: {type: pretend-memory-8, vcpu: 8, memoryGb: 64}
+    xlarge: {type: pretend-memory-16, vcpu: 16, memoryGb: 128}

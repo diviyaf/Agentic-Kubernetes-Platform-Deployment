@@ -1,0 +1,7 @@
+spec:
+  cloud:
+    provider: azure
+    region: centralindia
+    account: 00000000-0000-0000-0000-000000000000   # subscription id
+    admins: 00000000-0000-0000-0000-000000000000   # Entra group object id that administers the cluster
+    state: {resourceGroup: CHANGE-ME-tfstate, storageAccount: changemetfstate, bucket: tfstate}

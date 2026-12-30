@@ -1,0 +1,7 @@
+spec:
+  cloud:
+    provider: oci
+    region: ap-hyderabad-1
+    account: ocid1.compartment.oc1..changeme         # compartment OCID
+    admins: ocid1.group.oc1..changeme   # group OCID that administers the cluster
+    state: {bucket: CHANGE-ME-tfstate, namespace: CHANGE-ME}

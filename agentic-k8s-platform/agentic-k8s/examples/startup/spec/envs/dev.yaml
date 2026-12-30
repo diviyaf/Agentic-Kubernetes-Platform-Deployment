@@ -1,0 +1,7 @@
+metadata: {environment: dev}
+spec:
+  network: {zones: 1}
+  nodePools:
+    - {name: system, min: 1, max: 2}
+    - {name: general, size: small, min: 0, max: 3}
+  protection: {deletion: false}

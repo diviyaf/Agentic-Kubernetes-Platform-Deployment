@@ -1,0 +1,8 @@
+metadata: {environment: dev}
+spec:
+  network: {zones: 2}
+  nodePools:                     # lists are merged by name
+    - {name: system, min: 2, max: 3}
+    - {name: general, size: medium, min: 1, max: 6}
+    - {name: batch, max: 4}
+  protection: {deletion: false}

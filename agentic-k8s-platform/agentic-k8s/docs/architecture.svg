@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="900" viewBox="0 0 1240 900" font-family="Arial, Helvetica, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5a6b"/></marker></defs><rect width="1240" height="900" fill="#fff"/>
+<rect x="20" y="16" width="1200" height="132" rx="12" fill="#f7f9fb" stroke="#d5dde5"/>
+<text x="38" y="42" font-size="15" font-weight="700" fill="#4a5a6b" text-anchor="start">People</text>
+<rect x="170" y="40" width="230" height="86" rx="8" fill="#fff0e0" stroke="#c4681a" stroke-width="1.5"/>
+<text x="285.0" y="79.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Request</text>
+<text x="285.0" y="100.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">“Add enterprise tenant acme”</text>
+<rect x="505" y="40" width="230" height="86" rx="8" fill="#fff0e0" stroke="#c4681a" stroke-width="1.5"/>
+<text x="620.0" y="79.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Spec and policy in Git</text>
+<text x="620.0" y="100.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">platform.yaml, policy.yaml</text>
+<rect x="860" y="40" width="260" height="86" rx="8" fill="#fff0e0" stroke="#c4681a" stroke-width="1.5"/>
+<text x="990.0" y="79.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Approve the fingerprint</text>
+<text x="990.0" y="100.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">A second person in prod</text>
+<rect x="20" y="172" width="1200" height="236" rx="12" fill="#f7f9fb" stroke="#d5dde5"/>
+<text x="425" y="198" font-size="15" font-weight="700" fill="#4a5a6b" text-anchor="start">Agents: judgement only, no credentials and no tools</text>
+<rect x="60" y="250" width="200" height="96" rx="8" fill="#efeafe" stroke="#6a4fd0" stroke-width="1.5"/>
+<text x="160.0" y="284.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Architect</text>
+<text x="160.0" y="305.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">Proposes typed</text>
+<text x="160.0" y="324.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">spec changes</text>
+<rect x="560" y="208" width="210" height="54" rx="8" fill="#efeafe" stroke="#6a4fd0" stroke-width="1.5"/>
+<text x="665.0" y="231.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Security</text>
+<text x="665.0" y="252.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">Isolation, exposure</text>
+<rect x="560" y="272" width="210" height="54" rx="8" fill="#efeafe" stroke="#6a4fd0" stroke-width="1.5"/>
+<text x="665.0" y="295.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Reliability</text>
+<text x="665.0" y="316.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">Zones, headroom</text>
+<rect x="560" y="336" width="210" height="54" rx="8" fill="#efeafe" stroke="#6a4fd0" stroke-width="1.5"/>
+<text x="665.0" y="359.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Cost</text>
+<text x="665.0" y="380.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">Idle, oversize</text>
+<rect x="885" y="250" width="210" height="96" rx="8" fill="#efeafe" stroke="#6a4fd0" stroke-width="1.5"/>
+<text x="990.0" y="294.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Explainer</text>
+<text x="990.0" y="315.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">Briefs the approver</text>
+<rect x="320" y="250" width="180" height="96" rx="8" fill="#e9f1fa" stroke="#2768a8" stroke-width="1.5"/>
+<text x="410.0" y="294.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Schema and policy</text>
+<text x="410.0" y="315.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">Code checks first</text>
+<rect x="20" y="432" width="1200" height="176" rx="12" fill="#f7f9fb" stroke="#d5dde5"/>
+<text x="210" y="458" font-size="15" font-weight="700" fill="#4a5a6b" text-anchor="start">Orchestrator: code that owns the order and every gate</text>
+<rect x="60" y="480" width="200" height="100" rx="8" fill="#e9f1fa" stroke="#2768a8" stroke-width="1.5"/>
+<text x="160.0" y="516.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Judge</text>
+<text x="160.0" y="537.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">Blocked: try again,</text>
+<text x="160.0" y="556.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">three rounds at most</text>
+<rect x="320" y="480" width="180" height="100" rx="8" fill="#e9f1fa" stroke="#2768a8" stroke-width="1.5"/>
+<text x="410.0" y="516.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Compiler</text>
+<text x="410.0" y="537.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">Spec to Terraform</text>
+<text x="410.0" y="556.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">and manifests</text>
+<rect x="560" y="480" width="210" height="100" rx="8" fill="#e9f1fa" stroke="#2768a8" stroke-width="1.5"/>
+<text x="665.0" y="516.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Plan and check</text>
+<text x="665.0" y="537.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">terraform plan,</text>
+<text x="665.0" y="556.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">CIS and destroy checks</text>
+<rect x="830" y="480" width="150" height="100" rx="8" fill="#e9f1fa" stroke="#2768a8" stroke-width="1.5"/>
+<text x="905.0" y="516.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Seal</text>
+<text x="905.0" y="537.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">SHA-256 of</text>
+<text x="905.0" y="556.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">the plan</text>
+<rect x="1030" y="480" width="160" height="100" rx="8" fill="#e9f1fa" stroke="#2768a8" stroke-width="1.5"/>
+<text x="1110.0" y="516.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Apply</text>
+<text x="1110.0" y="537.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">Only that plan,</text>
+<text x="1110.0" y="556.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">then verify</text>
+<rect x="20" y="632" width="1200" height="252" rx="12" fill="#f7f9fb" stroke="#d5dde5"/>
+<text x="38" y="658" font-size="15" font-weight="700" fill="#4a5a6b" text-anchor="start">One contract, four clouds: choose with one small file</text>
+<rect x="60" y="674" width="265" height="70" rx="8" fill="#e8f5ee" stroke="#2c8558" stroke-width="1.5"/>
+<text x="192.5" y="705.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">AWS</text>
+<text x="192.5" y="726.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">EKS, ECR, S3</text>
+<rect x="345" y="674" width="265" height="70" rx="8" fill="#e8f5ee" stroke="#2c8558" stroke-width="1.5"/>
+<text x="477.5" y="705.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Azure</text>
+<text x="477.5" y="726.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">AKS, ACR, Storage</text>
+<rect x="630" y="674" width="265" height="70" rx="8" fill="#e8f5ee" stroke="#2c8558" stroke-width="1.5"/>
+<text x="762.5" y="705.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">GCP</text>
+<text x="762.5" y="726.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">GKE, Artifact Registry, GCS</text>
+<rect x="915" y="674" width="265" height="70" rx="8" fill="#e8f5ee" stroke="#2c8558" stroke-width="1.5"/>
+<text x="1047.5" y="705.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">OCI</text>
+<text x="1047.5" y="726.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">OKE, OCIR, Object Storage</text>
+<rect x="60" y="786" width="550" height="78" rx="8" fill="#e8f5ee" stroke="#2c8558" stroke-width="1.5"/>
+<text x="335.0" y="821.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Kubernetes: tenants by namespace, quota and network policy</text>
+<text x="335.0" y="842.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">Private API, spread over three zones</text>
+<rect x="640" y="786" width="550" height="78" rx="8" fill="#e8f5ee" stroke="#2c8558" stroke-width="1.5"/>
+<text x="915.0" y="821.0" font-size="17" font-weight="700" fill="#16202c" text-anchor="middle">Argo CD applies manifests from Git</text>
+<text x="915.0" y="842.0" font-size="14" font-weight="400" fill="#4a5a6b" text-anchor="middle">CIS admission rules, tenants, add-ons</text>
+<path d="M170 83H110V248" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M260 298H318" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M620 126V166H410V248" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M500 298H530V235H558" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M500 298H530V299H558" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M500 298H530V363H558" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M770 235H800V363H770M770 299H800" fill="none" stroke="#4a5a6b" stroke-width="1.8"/>
+<path d="M800 363V420H190V478" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M130 480V348" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<text x="120" y="420" font-size="13" font-weight="400" fill="#16202c" text-anchor="middle"></text>
+<path d="M260 530H318" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M500 530H558" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M770 530H828" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M905 480V348" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M990 250V128" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M1110 126V478" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M1110 580V630" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M192 744V764 M477 744V764 M762 744V764 M1047 744V764 M192 764H1047" fill="none" stroke="#4a5a6b" stroke-width="1.8"/>
+<path d="M335 764V784" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+<path d="M640 825H612" fill="none" stroke="#4a5a6b" stroke-width="1.8" marker-end="url(#a)" />
+</svg>

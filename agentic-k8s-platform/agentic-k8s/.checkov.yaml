@@ -1,0 +1,53 @@
+# An independent scanner. Everything not listed here must pass; each skip has a reason.
+directory: [stacks]
+framework: [terraform]
+quiet: true
+compact: true
+skip-check:
+  # The scanner reads code, not the resulting plan, so it misses these. akp cis checks the plan itself.
+  - CKV_AWS_39        # public endpoint follows spec.kubernetes.endpoint, and prod refuses public
+  - CKV_AZURE_4       # logs go through a diagnostic setting, not the agent it looks for
+  - CKV_AZURE_233     # zone redundancy follows spec.network.zones
+  - CKV_AZURE_206     # replication follows spec.network.zones
+  - CKV_AZURE_168     # overlay networking already allows far more than 50 pods
+  - CKV_AZURE_59      # closed by network_rules: default Deny
+  - CKV_GCP_21        # labels come from the provider's default_labels
+  - CKV2_GCP_18       # a custom network has no open default rules, and GKE adds its own
+  - CKV_OCI_16        # the empty security list is deliberate: rules live in security groups
+  - CKV_OCI_19
+  # Another control in this project does the same job.
+  - CKV_AZURE_116     # pod rules use Kubernetes' own admission policies and Kyverno
+  - CKV2_OCI_6        # the same, and pod security policies no longer exist in Kubernetes
+  - CKV_GCP_66        # images are limited to our registry by an admission policy
+  - CKV_AZURE_164
+  - CKV_AZURE_166
+  - CKV_AZURE_172     # External Secrets rotates secrets; that driver is not installed
+  - CKV_GCP_82        # policy.yaml protects keys from deletion on every cloud
+  - CKV_AZURE_171     # upgrades go through the spec and an approval
+  # Not possible in full for these actions.
+  - CKV_AWS_355       # describe calls take no resource; the changing ones are limited to this cluster by tag
+  - CKV_AWS_394
+  # Accepted for now. Decide on these before production: see SECURITY.md.
+  - CKV_AZURE_139     # registry reachable from the internet with an identity, so CI can push
+  - CKV_AZURE_237
+  - CKV_AZURE_109     # key vault reachable with an identity: AKS needs a private API network to do otherwise
+  - CKV_AZURE_189
+  - CKV2_AZURE_32
+  - CKV2_AZURE_33
+  - CKV_AZURE_160     # port 80 is open so that load balancers can redirect to TLS
+  - CKV_AZURE_117     # node disks, storage and GCP images use the provider's keys
+  - CKV_AZURE_227
+  - CKV2_AZURE_1
+  - CKV_GCP_84
+  - CKV_AZURE_232     # small clusters share the system pool
+  - CKV_AZURE_226
+  # Features rather than protections: storage events, access logs, lifecycle and replication to other regions.
+  - CKV_AWS_18
+  - CKV2_AWS_61
+  - CKV2_AWS_62
+  - CKV_AWS_144
+  - CKV_AZURE_33
+  - CKV_AZURE_165
+  - CKV2_AZURE_21
+  - CKV_GCP_62
+  - CKV_OCI_7

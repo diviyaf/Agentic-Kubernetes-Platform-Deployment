@@ -1,0 +1,7 @@
+spec:
+  cloud:
+    provider: gcp
+    region: asia-south1
+    account: change-me-project   # project id
+    admins: gke-security-groups@change-me.example   # must have exactly this name, on your domain
+    state: {bucket: CHANGE-ME-tfstate}

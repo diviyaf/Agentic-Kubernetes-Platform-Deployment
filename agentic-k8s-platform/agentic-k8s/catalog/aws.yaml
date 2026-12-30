@@ -1,0 +1,20 @@
+# Maps cloud-neutral names to products. Edit here to change instance families.
+kubernetes:
+  "1.35": "1.35"
+  "1.36": "1.36"
+machines:
+  general:
+    small: {type: m7i.large, vcpu: 2, memoryGb: 8}
+    medium: {type: m7i.xlarge, vcpu: 4, memoryGb: 16}
+    large: {type: m7i.2xlarge, vcpu: 8, memoryGb: 32}
+    xlarge: {type: m7i.4xlarge, vcpu: 16, memoryGb: 64}
+  compute:
+    small: {type: c7i.large, vcpu: 2, memoryGb: 4}
+    medium: {type: c7i.xlarge, vcpu: 4, memoryGb: 8}
+    large: {type: c7i.2xlarge, vcpu: 8, memoryGb: 16}
+    xlarge: {type: c7i.4xlarge, vcpu: 16, memoryGb: 32}
+  memory:
+    small: {type: r7i.large, vcpu: 2, memoryGb: 16}
+    medium: {type: r7i.xlarge, vcpu: 4, memoryGb: 32}
+    large: {type: r7i.2xlarge, vcpu: 8, memoryGb: 64}
+    xlarge: {type: r7i.4xlarge, vcpu: 16, memoryGb: 128}
