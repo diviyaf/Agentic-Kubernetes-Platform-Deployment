@@ -154,3 +154,31 @@ def test_model_answers_must_fit_the_schema():
     assert sent.count("</request>") == 1 and [t["name"] for t in c.calls[0]["tools"]] == ["answer"]
     with pytest.raises(RuntimeError, match="schema"):
         asyncio.run(Claude("m", FakeClient({"x": 1}, {"x": 1})).ask("architect", "", {}, Proposal))
+
+
+def test_a_new_customer_after_the_first_build_is_not_lost(root, tf):
+    """It changes only Kubernetes manifests, so the Terraform plan is empty. The change must still be approved and kept."""
+    from akp.agents import Rules
+    from akp.load import load
+    flow = Orchestrator(root, Rules(), tf, local_state=True)
+
+    def request(text):
+        return asyncio.run(flow.design("sandbox", "prod", text, "asha"))
+
+    for text in ("scale general to 70", "add standard tenant north-bank"):
+        run = request(text)
+        assert run.phase == "awaiting_approval"
+        flow.approve(run.id, "ravi", run.digest)
+        assert flow.apply(run.id).phase == "done"
+    assert "north-bank" in {t.name for t in load(root, "sandbox", "prod").spec.tenancy.tenants}
+    assert request("add standard tenant north-bank").phase == "done"                        # nothing left to do
+
+
+def test_runs_are_listed_in_the_order_they_were_made(root):
+    from akp.store import Store
+    store = Store(root)
+    made = [store.new(cloud="sandbox", env="prod", request=f"r{i}", requested_by="asha") for i in range(6)]
+    for i, run in enumerate(made):
+        run.created = f"2027-01-02T08:00:0{i}+00:00"
+        store.save(run)
+    assert [r.request for r in store.all()] == [f"r{i}" for i in range(6)]

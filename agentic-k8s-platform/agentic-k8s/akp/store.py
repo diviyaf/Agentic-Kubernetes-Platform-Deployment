@@ -80,7 +80,7 @@ class Store:
         return Run.model_validate_json(path.read_text())
 
     def all(self) -> list[Run]:
-        return [self.get(p.parent.name) for p in sorted(self.base.glob("runs/*/run.json"))]
+        return sorted((self.get(p.parent.name) for p in self.base.glob("runs/*/run.json")), key=lambda r: (r.created, r.id))      # an ID is random within a day
 
     # Each entry carries the hash of the one before it, so an edit or a deletion in the middle breaks the chain.
     def log(self, run: Run, event: str, **data) -> None:

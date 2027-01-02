@@ -94,7 +94,7 @@ class Orchestrator:
         return findings
 
     async def _plan(self, policy: Policy, doc: dict, run: Run) -> None:
-        _, platform = with_changes(doc, run.changes)
+        after, platform = with_changes(doc, run.changes)
         out = self.target(run.cloud, run.env)
         self.say("Compiling the spec and planning")
         infra = await asyncio.to_thread(compile_platform, self.root, platform, out, self.local_state)
@@ -110,7 +110,7 @@ class Orchestrator:
             run.phase = Phase.NEEDS_PERSON
             self.store.log(run, "needs_person", blocks=[f.message for f in blocks])
             return
-        if summary.empty:
+        if summary.empty and after == doc:                                   # a new customer changes only the manifests, so an empty plan is not enough
             run.phase = Phase.DONE
             run.briefing = "The cloud already matches the spec."
             return
